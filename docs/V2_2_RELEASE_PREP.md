@@ -109,7 +109,7 @@ Local Python **3.14.8** validation:
 - Legal preflight: PASS (version 2.2.0, Python 3.14.8, matched Qt/PySide/Shiboken 6.11.2, Nuitka 4.2.2, resolved source metadata and required license files). This does not replace strict native post-build legal validation.
 - All maintained workflow YAML, 17 release Python helpers, 12 embedded workflow Python blocks and Linux Bash syntax (including sysroot preparation): PASS. Handoff PowerShell parser check and `git diff --check`: PASS.
 
-Supporting outputs are in ignored `build/v2.2-release-prep/`; durable findings live here. The final prep commit after the accepted Linux diagnostic changes Markdown only; diagnostic provenance stays at `fbc19d0de4774b6ab83aff6ed709b965bcd9c47a`, distinct from the later PR head. Exact-head Quality is required after that documentation commit; record its SHA/result in the PR before handoff to avoid a self-referential commit. The Python patch above describes an observed validation environment, not a frozen release toolchain selector. Final candidates still require the later exact-main freeze and complete affected validation.
+Supporting outputs remain untracked. This document records the durable findings. The final prep commit after the accepted Linux diagnostic changes Markdown only; diagnostic provenance stays at `fbc19d0de4774b6ab83aff6ed709b965bcd9c47a`, distinct from the later PR head. Exact-head Quality is required after that documentation commit; record its SHA/result in the PR before handoff to avoid a self-referential commit. The Python patch above describes an observed validation environment, not a frozen release toolchain selector. Final candidates still require the later exact-main freeze and complete affected validation.
 
 ## Pending final release sequence
 

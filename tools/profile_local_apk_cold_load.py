@@ -2,7 +2,7 @@
 
 Run from the repository root, for example:
 
-    python tools/profile_local_apk_cold_load.py D:\\APK\\Archive
+    python tools/profile_local_apk_cold_load.py path/to/apk-folder
 
 The profiler uses a temporary empty metadata cache. It does not clear or mutate the
 normal application cache, and it keeps the parser's second full-file SHA-256

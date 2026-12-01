@@ -45,7 +45,7 @@ The release source commit, annotated tag target, and all binary/source/checksum 
 
 ## Local artifact cleanup
 
-`artifact\` contained no tracked files and is ignored by `.gitignore`.
+The reviewed local artifact directory was ignored by Git and contained no tracked files.
 
 - Before: 6,008,445,053 bytes across 18,104 files.
 - Deleted: 5,973,360,239 bytes of public re-downloads, assembled releases, virtual environments, Nuitka/build trees, old source/test copies, and preserved builder outputs.

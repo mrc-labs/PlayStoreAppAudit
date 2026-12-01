@@ -103,11 +103,11 @@ Post-cleanup Docker inventory:
 | Resource | Final state |
 | --- | --- |
 | Images | 9 total / 4 active / 4.216 GB / 876 MB reclaimable |
-| Containers | 4 total / 0 active / 137.9 MB; all DDEV `shop-wp` related and retained |
-| Local volumes | 5 / 849.2 MB / 0 reclaimable; all DDEV/shop-wp related and retained |
+| Containers | 4 total / 0 active / 137.9 MB; all associated with another local project's resources and retained |
+| Local volumes | 5 / 849.2 MB / 0 reclaimable; all associated with another local project's resources and retained |
 | Build cache | 78 entries / 1.152 GB / 0 reclaimable |
 
-No Store App Audit or Ubuntu image remains locally. DDEV/shop-wp resources were deliberately left untouched. No broad `docker system prune -a`, volume prune or unrelated DDEV cleanup was performed.
+No Store App Audit or Ubuntu image remains locally. Another local project's resources were deliberately preserved. No broad `docker system prune -a`, volume prune or unrelated DDEV cleanup was performed.
 
 Normal local source development/pytest/Qt/CLI smoke does not require Docker. Removing local `ubuntu:22.04` does not change repository CI: its `ubuntu:22.04` x64 compatibility sysroot/probe and Ubuntu 22.04 GUI/CLI backward-runtime smoke containers remain intentionally required. Ubuntu 24.04 build hosts are separate from these compatibility containers; this docs-only confirmation changes no CI behavior.
 
@@ -157,14 +157,14 @@ Complete local branch inventory at review:
 - `v2/release-workflow-fixes-2.0.0`
 - `v2/source-workflow-containers`
 
-Relevant ignored directories reviewed:
+Untracked material reviewed:
 
-- `build/release-git-v2.1.0`, `build/release-work-v2.1.0-2`, `build/v2.1.0-pytest-temp`: old release working copies/test outputs, subject to review for independent changes before removal.
-- `build/v2.2-freshness`, `build/v2.2-release-prep`, `build/v2.2-final-freshness`, `build/v2.2-assembly-contract`: historical diagnostics/source logs/archives/test data and isolated Python tooling. Test temp/app-data subdirectories are disposable after closure review; preserve acceptance evidence and the Python environments until this PR's validation finishes.
-- `build/v2.2-closure`: this audit's supporting JSON/HTML/logs/tooling, ignored; review after its durable report and post-merge closure are accepted.
-- `artifact/rc3-evidence` through `artifact/rc8-evidence`, `artifact/rc7-source-fix`, `artifact/local-evidence`, `artifact/phase-c`: historical acceptance/instrumentation material; preserve anything not yet archived or used by other work.
-- `artifact/pytest_*`, `artifact/sponsors-*-temp-*`, Sponsors smoke/test app-data and cache directories: local test-output cleanup candidates after review.
-- `.venv`, `dist/release314env`, ordinary compiler/test caches: potentially still useful development environments, not certified disposable by this audit.
+- Older release working copies and test outputs require review for independent changes before removal.
+- Historical diagnostics, source logs, archives, test data and isolated Python tooling were reviewed. Test temporary files and application data may be disposed of after closure review. Preserve acceptance evidence and Python environments until validation finishes.
+- Review the supporting JSON, HTML, logs and tooling after the durable report and post-merge closure are accepted.
+- Preserve historical RC3 through RC8 acceptance evidence and instrumentation that has yet to be archived or is used by other work.
+- Pytest and Sponsors smoke outputs, temporary application data and caches are cleanup candidates after review.
+- Development environments and compiler and test caches may still be useful. The audit preserved them.
 
 No root-level `release-v*-candidate-*` directory was present. No branch, worktree or local temporary directory was deleted, reset, stashed, cleaned or discarded.
 

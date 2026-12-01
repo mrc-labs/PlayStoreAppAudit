@@ -17,7 +17,7 @@ The implementation, final source-validation gate and five real-device iterations
 
 | Check | Verified state |
 | --- | --- |
-| Repository workspace | `C:\Users\mauro\Progetti\git\PlayStoreAppAudit` |
+| Repository workspace | Local repository checkout (personal path redacted) |
 | Branch | `prototype/v1.99-native-actions` |
 | Starting HEAD / Phase C commit parent | `f7d100d67697b947bea6f6dec7206516e0a41276` |
 | Parent | `b2cd5ff35da874f2d228dfe89851df93528a5155` |
@@ -131,7 +131,7 @@ Dumpsys was materially shorter on the current device than the historical referen
 | C Advanced vs current Standard + T2 | -0.321173 | -6.13% | Same device and 315-app scope |
 | C Advanced collector vs current Standard T2 | -0.376185 | -8.01% | Same device and 315-app scope; envelope includes fresh T2 discovery |
 
-The benchmark uses the real Scan UI path and real Run metadata worker with synthetic already-cached Store rows, excluding Store/network latency. Providers/history/icons are disabled in an isolated data directory. It records only sanitized command categories/times/output lengths; neither raw serials nor raw dump bodies are written. Local detailed evidence is ignored at `artifact/phase-c/benchmark-results.json`.
+The benchmark uses the real Scan UI path and real Run metadata worker with synthetic already-cached Store rows, excluding Store/network latency. Providers/history/icons are disabled in an isolated data directory. It records only sanitized command categories/times/output lengths; neither raw serials nor raw dump bodies are written. Local detailed evidence remains untracked; its private location is omitted.
 
 To check Standard regression independently of the hardware change, the exact committed Phase B source at `f7d100d67697b947bea6f6dec7206516e0a41276` was extracted locally into ignored evidence and compared with current source on the same Pixel 11 Pro/315-app scope. Five iterations after separate priming gave Phase B min/median/mean/max **0.533 / 0.634 / 0.679 / 0.980 s** and Phase C **0.517 / 0.613 / 0.635 / 0.749 s**, with exactly five ADB launches and no dumpsys in every iteration. The median delta is **-0.021 s / -3.3%**: no material Standard regression is observed. These small samples establish equivalence within observed variability, not a precise software speedup. Permissions were OFF and system apps excluded in both the current and historical benchmark settings. The accepted historical 329-app Phase B measurements above are preserved.
 
@@ -190,7 +190,7 @@ Reviewed source changes:
 - `tests/test_scan_session_ui.py`: retain off-thread assertion with the extended worker arguments and uncancelled event.
 - `README.md`, `docs/PROJECT_DECISIONS.md`, `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `docs/HANDOFF_V1.99.md` and this report: current behavior, validation, remaining gate and local-only continuation.
 
-Temporary benchmark and smoke instrumentation is ignored under `artifact/phase-c/`, outside production behavior and outside the intended commit. Historical release/changelog documentation, repository remotes, version, dependencies and packaging workflows are untouched.
+Temporary benchmark and smoke instrumentation remains in ignored local evidence, outside production behavior and outside the intended commit. Historical release/changelog documentation, repository remotes, version, dependencies and packaging workflows are untouched.
 
 ## Candidate closure and next session
 

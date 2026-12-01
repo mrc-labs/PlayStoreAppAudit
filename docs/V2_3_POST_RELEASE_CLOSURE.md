@@ -12,55 +12,33 @@ Only after the successful Docker inventory below was `docs/v2.3-final-closure` c
 
 ## Completed Docker inventory (2026-10-06 CEST)
 
-The installed Docker Desktop was initially stopped; it was started normally with explicit user authorization. No installation, configuration change, container/image/volume/cache deletion or prune occurred. Desktop **4.93.0 (240920)**, client/server Engine **29.8.1**, selected `desktop-linux` context, Linux amd64 server. All eight requested read-only inventory commands (version, info, all containers, digest-bearing images, volumes, detailed storage, builders and build-cache usage) completed successfully. Raw outputs and selected ownership/mount metadata are retained in an external temporary audit directory; no secret/environment values or extra tracked log/command file were added.
+The installed Docker Desktop was initially stopped; it was started normally with explicit user authorization. No installation, configuration change, container/image/volume/cache deletion or prune occurred. Desktop **4.93.0 (240920)**, client/server Engine **29.8.1**, selected `desktop-linux` context, Linux amd64 server. All eight requested read-only inventory commands (version, info, all containers, digest-bearing images, volumes, detailed storage, builders and build-cache usage) completed successfully. Private resource identifiers, ownership mappings and storage layout are omitted
+from this public audit. The aggregate observations below retain the closure
+result; no secret/environment values or extra tracked log/command file were
+added. This editorial redaction does not change the inventory outcome.
 
 ### Containers and ownership
 
-**4 stopped containers, 0 running/paused**. Names, compose/DDEV labels and mounts identify the separate `shop-wp` WordPress project and shared DDEV router/SSH services.
-
-| Container | Image | State / exit code |
-| --- | --- | --- |
-| `ddev-shop-wp-web` | `ddev/ddev-webserver:v1.25.4-shop-wp-built` | exited / 143 |
-| `ddev-shop-wp-db` | `ddev/ddev-dbserver-mariadb-10.11:v1.25.4-shop-wp-built` | exited / 0 |
-| `ddev-router` | `ddev/ddev-traefik-router:v1.25.4` | exited / 143 |
-| `ddev-ssh-agent` | `ddev/ddev-ssh-agent:v1.25.4` | exited / 2 |
-
-All four are preserved. Stopped state and nonzero historical exit codes are inventory facts, not evidence that another project's resources are disposable. No container was started/stopped/recreated by the inventory.
+**4 stopped containers, 0 running/paused**; all four are preserved. Stopped state
+and nonzero historical exit codes do not establish deletion eligibility. The
+read-only inventory started, stopped and recreated no container.
 
 ### Images, Ubuntu tags and dangling images
 
-**9 unique image IDs / 10 repository-tag rows**; `ddev/ddev-webserver:latest` and `:v1.25.4` point to the same image. All named images are DDEV integrations; no `ubuntu:20.04`, `ubuntu:22.04`, `ubuntu:24.04` or other Ubuntu repository tag appears. No image named for Store App Audit or `psaa-remediation` appears. Dangling-image query returned **zero**.
-
-| Repository | Tag | Image ID prefix |
-| --- | --- | --- |
-| `ddev/ddev-webserver` | `v1.25.4-shop-wp-built` | `2de2d93f1e95` |
-| `ddev/ddev-dbserver-mariadb-10.11` | `v1.25.4-shop-wp-built` | `1d4b0772ca47` |
-| `ddev/ddev-webserver` | `latest` | `5dfc489f8a4b` |
-| `ddev/ddev-webserver` | `v1.25.4` | `5dfc489f8a4b` |
-| `ddev/ddev-dbserver-mariadb-10.11` | `v1.25.4` | `b24bb87bc518` |
-| `ddev/ddev-dbserver-mariadb-11.8` | `v1.25.4` | `869af6679e68` |
-| `ddev/ddev-xhgui` | `v1.25.4` | `70946481646f` |
-| `ddev/ddev-traefik-router` | `v1.25.4` | `004aab66ba2b` |
-| `ddev/ddev-ssh-agent` | `v1.25.4` | `054f98a2f3d2` |
-| `ddev/ddev-utilities` | `latest` | `97822ff9a064` |
-
-Images without attached containers (base DDEV web/DB images, MariaDB 11.8, xhgui, utilities) may support other/future project runs; no deletion eligibility is inferred from their container count. Preserve them pending an explicit owner-reviewed cleanup. This local absence of Ubuntu images does not change intentional CI Ubuntu 22.04 x64 sysroot/probe/backward-smoke requirements.
+**9 unique image IDs / 10 repository-tag rows**; two tags identify one image.
+No Ubuntu repository tag or Store App Audit image was observed. The dangling
+image query returned **zero**. Images without attached containers may support
+other work and remain preserved. This local observation does not change the
+intentional CI Ubuntu 22.04 x64 sysroot/probe/backward-smoke requirements.
 
 ### Volumes and cache
 
-**5 local volumes**, all retained:
-
-| Volume | Ownership / disposition |
-| --- | --- |
-| `ddev-global-cache` | shared DDEV cache / SSH service; preserve |
-| `ddev-shop-wp-snapshots` | shop-wp project; preserve |
-| `ddev-ssh-agent_dot_ssh` | shared DDEV cache / SSH service; preserve |
-| `ddev-ssh-agent_socket_dir` | shared DDEV cache / SSH service; preserve |
-| `shop-wp-mariadb` | shop-wp project; preserve |
-
-Detailed storage reports `ddev-global-cache` **663.5 MB**, `shop-wp-mariadb` **185.7 MB**; snapshot/SSH volumes show **0 B** at inspection. The snapshot volume has zero container links but its project label identifies `shop-wp`; it is preserved. Global cache has three links and SSH socket volume two links; shared use is concrete.
-
-Both `default` and selected `desktop-linux` builder entries are running, using the Docker driver and BuildKit **v0.33.0**. Cache usage shows **78 records / 1.152 GB**, **Shared 1.152 GB / Private 0 B**. `buildx du` labels **1.152 GB reclaimable**, while `docker system df` reports **0 B cache reclaimable**; the reports differ for these shared records, so preserve both observations without inferring additive guaranteed cleanup savings. Cache ownership is shared/ambiguous and all records remain intact.
+**5 local volumes**, all retained. No volume was classified as disposable.
+Both builder entries were running, using the Docker driver and BuildKit
+**v0.33.0**. Cache usage showed **78 records / 1.152 GB**, **Shared 1.152 GB /
+Private 0 B**. `buildx du` labelled **1.152 GB reclaimable**, while
+`docker system df` reported **0 B cache reclaimable**. These observations must
+not be added together or treated as guaranteed cleanup savings.
 
 | Docker storage category | Total | Active | Reported size | Reported reclaimable |
 | --- | ---: | ---: | ---: | ---: |
@@ -69,7 +47,10 @@ Both `default` and selected `desktop-linux` builder entries are running, using t
 | Local Volumes | 5 | 4 | 849.2MB | 0B (0%) |
 | Build Cache | 78 | 0 | 1.152GB | 0B |
 
-Do not sum shared image/cache figures as exclusive disk allocation. Docker reports stopped-container writable layers and some images as reclaimable; the project labels/mounts and shared cache make them resources to preserve, not authorized cleanup targets. No application release staging, environment, unmerged branch or shared resource was deleted. The previous daemon-unavailable limitation below is now resolved by this completed read-only inventory.
+Do not sum shared image/cache figures as exclusive disk allocation. All
+shared or ambiguous resources and staging were preserved. The earlier
+daemon-unavailable limitation below was resolved by this completed read-only
+inventory.
 
 ## Historical starting state and immutable release (PR #234)
 
@@ -119,7 +100,7 @@ macOS main-executable deployment settings x64 **10.15** / ARM64 **11.0** are not
 
 ## Actions housekeeping and retained evidence
 
-Authenticated active GitHub CLI account `Mr-Mauro` had repository access. Full paginated artifact/producer inventory and queued/in-progress/waiting/pending/requested run queries found **no active consumer** before dispatch. Read-only simulation of the existing generational selection selected no canonical artifact; all nine were confirmed present, with Quality/build/assembly runs successful at the release SHA.
+Authenticated GitHub CLI access to the repository was verified. Full paginated artifact/producer inventory and queued/in-progress/waiting/pending/requested run queries found **no active consumer** before dispatch. Read-only simulation of the existing generational selection selected no canonical artifact; all nine were confirmed present, with Quality/build/assembly runs successful at the release SHA.
 
 Dispatched only the existing unchanged maintenance workflow from frozen `main`:
 `gh workflow run actions-retention.yml --repo mrc-labs/PlayStoreAppAudit --ref main`.
@@ -245,17 +226,12 @@ One registered worktree exists: the user's VS Code checkout. 44 local branches w
 | `v2/release-workflow-fixes-2.0.0` | merged into starting main |
 | `v2/source-workflow-containers` | merged into starting main |
 
-Ignored material includes `artifact/`, `build/`, `dist/`, test/cache directories, `.venv/` and `.venv-py313-old/`. Old Python 3.13 environment, merged branches, stale test outputs and old preparation directories are possible manual cleanup candidates; ownership/reuse must be confirmed. Some historical pytest directories deny enumeration, so readable-byte totals below are partial where errors exist; nothing was forced or removed. No top-level `release-v*-candidate-*` directory was found.
-
-| Local tree | Readable files | Readable bytes | Enumeration errors |
-| --- | ---: | ---: | ---: |
-| `artifact` | 7,371 | 46,536,945 | 18 |
-| `build` | 54,440 | 4,235,694,999 | 30 |
-| `dist` | 9,691 | 399,706,422 | 0 |
-
-Existing `build/` children: `release-git-v2.1.0`, `release-work-v2.1.0-2`, `v2.1.0-pytest-temp`, `v2.2-assembly-contract`, `v2.2-closure`, `v2.2-final-context`, `v2.2-final-freshness`, `v2.2-freshness`, `v2.2-release-prep`. Existing `dist/release314env` and all `artifact/` RC/history/audit material are preserved.
-
-Publication/acceptance staging is preserved: temporary `psaa-v230-publish-c26d872ea760438f89550ff1a0051f03` (accepted assets/body/verification), `psaa-v23-phase-d-3hpe335o` (candidate/CI assembly acceptance), `psaa-v23-phase-b-7ec2c03c54c940b99426996896e72299` (active isolated validation venv/evidence), and `psaa-v23-final-tests-c5755e676c074b40b5f082c36b74ad30`. New closure logs/PR text live outside the checkout in `psaa-v23-closure-n6mqzcj_`. Free C: disk at inspection: **131,205,672,960 bytes**; Docker storage cannot be measured while its daemon is unavailable. No shared/ambiguous resource or publication staging was deleted.
+Ignored local validation, build and publication material remains preserved.
+Some historical test directories denied enumeration, so the recorded size
+observations were partial. No branch, worktree, environment, shared resource or
+publication staging was deleted. Concrete local directory names and staging
+locations are omitted from this public record. The historical daemon-unavailable
+observation is superseded only by the completed inventory above.
 
 ## Development restoration and context review
 

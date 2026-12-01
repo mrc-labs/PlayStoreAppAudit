@@ -16,14 +16,14 @@ Nuitka, package build, real-device command or remote activity occurred.
 - Author and committer: `MRC <164878571+mrc-labs@users.noreply.github.com>`.
 - Configured repository: `mrc-labs/PlayStoreAppAudit`; only local configuration
   and refs inspected. No fetch or live remote-branch verification.
-- Read `artifact/rc6-evidence/d2a/REPORT.md`, `DEFECT-RC6-D2A-001.md`, installer
-  N/N+1 native records, stale-count UIA/screenshot, Phase C validation and handoff.
+- Reviewed the D2A report and defect record, installer N/N+1 native records,
+  stale-count UIA evidence and screenshot, Phase C validation and handoff.
 - RC6 ZIP and RC6-labelled copy SHA-256:
   `5de3e429cf2f6a25fc5f4ffad334a0d5f1735ea6c061a175ca32db9373c98044`.
 - RC6 EXE SHA-256:
   `639dddc3cfb4af23346e4aba9a271bcdabe0b4ce214573afb5e10e62a786cd5a`.
 - RC6 artifacts and evidence are preserved. New local validation outputs live
-  separately in ignored `artifact/rc7-source-fix/`.
+  separately in untracked storage.
 
 ## Exact cause and state trace
 
