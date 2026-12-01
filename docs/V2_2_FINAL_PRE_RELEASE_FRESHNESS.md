@@ -302,8 +302,8 @@ Affected native acceptance is recorded below. Final documentation-head Quality
 is recorded in PR #220 after the last commit, before handoff, avoiding a
 self-referential documentation commit. Every later release-producing build
 still requires the future frozen main SHA and its post-merge Quality.
-Local supporting snapshots/logs/archives are in ignored
-`build/v2.2-final-freshness/`; durable conclusions belong in this document.
+Supporting snapshots, logs and archives remain untracked. This document
+records the durable conclusions.
 No tag, release, public asset, final assembly or production signing/notarization
 operation is performed by this gate.
 

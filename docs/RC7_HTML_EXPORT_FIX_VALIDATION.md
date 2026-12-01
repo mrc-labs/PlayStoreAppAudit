@@ -4,8 +4,8 @@ Date: 2026-09-09. Version: **1.99.0**. Verdict: **READY FOR RC8 BUILD**.
 
 RC7 passed D1, D2A and D2B1, then **failed final packaged acceptance** because
 the HTML export omitted Device Inventory Change while CSV and JSON preserved it.
-RC7 must not be reused. Its ZIP, extracted executable and all records under
-`artifact/rc7-evidence/` remain historical evidence and were not rewritten.
+RC7 must not be reused. Its ZIP, extracted executable and validation records were preserved as
+historical evidence.
 
 ## Starting state and reproduction
 
